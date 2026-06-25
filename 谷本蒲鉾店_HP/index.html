@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>谷本蒲鉾店｜デザイン比較（5案）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#efe9dd;color:#1f1c17;font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.8;}
+  a{color:inherit;}
+  .head{text-align:center;padding:56px 24px 28px;}
+  .head h1{font-family:"Shippori Mincho",serif;font-weight:700;font-size:28px;letter-spacing:.1em;margin:0;}
+  .head p{color:#6c655a;margin:12px 0 0;font-size:14px;}
+  .grid{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .card{background:#fffdf8;border:1px solid #e2dbca;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(20,18,15,.06);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(20,18,15,.14);}
+  .frame{position:relative;height:420px;border-bottom:1px solid #e2dbca;background:#fff;overflow:hidden;}
+  .frame iframe{position:absolute;top:0;left:0;width:1280px;height:840px;border:0;transform:scale(.5);transform-origin:top left;pointer-events:none;}
+  .meta{padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+  .meta h2{font-family:"Shippori Mincho",serif;font-weight:700;font-size:19px;margin:0 0 4px;letter-spacing:.04em;}
+  .meta p{margin:0;font-size:13px;color:#6c655a;}
+  .open{flex:none;align-self:center;background:#9b2d20;color:#fff;text-decoration:none;padding:10px 20px;border-radius:2px;font-size:14px;white-space:nowrap;transition:transform .25s,box-shadow .25s;}
+  .open:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(20,18,15,.18);}
+  .note{max-width:1200px;margin:8px auto 64px;padding:0 24px;color:#6c655a;font-size:13px;}
+  @media(max-width:860px){.grid{grid-template-columns:1fr;}.frame{height:300px;}.frame iframe{transform:scale(.36);}}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>谷本蒲鉾店 ｜ デザイン比較 5案</h1>
+    <p>すべて「和の高級・清潔・老舗」がベース。配置・余白・文字・色を段階的に変えています。<br>各案とも：自動回転する楕円カルーセル（前面5商品／ホバーで停止）・ボタン浮遊＋クリックで色変化・スタートページ付き。</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="frame"><iframe src="v1.html" title="案1"></iframe></div>
+      <div class="meta"><div><h2>案1　正統</h2><p>生成り×墨×金。中央対称・明朝主体の王道。最も落ち着いた老舗感。</p></div><a class="open" href="v1.html" target="_blank">開く</a></div>
+    </div>
+    <div class="card">
+      <div class="frame"><iframe src="v2.html" title="案2"></iframe></div>
+      <div class="meta"><div><h2>案2　余白</h2><p>純白に近い清潔感。細字・大きな余白・品書き風。静かな高級感。</p></div><a class="open" href="v2.html" target="_blank">開く</a></div>
+    </div>
+    <div class="card">
+      <div class="frame"><iframe src="v3.html" title="案3"></iframe></div>
+      <div class="meta"><div><h2>案3　編集</h2><p>非対称・大胆な大見出し・章番号。雑誌的で力強い印象。</p></div><a class="open" href="v3.html" target="_blank">開く</a></div>
+    </div>
+    <div class="card">
+      <div class="frame"><iframe src="v4.html" title="案4"></iframe></div>
+      <div class="meta"><div><h2>案4　縦軸</h2><p>縦書きの章ラベル・藍の差し色・整った格子。和の規律と品格。</p></div><a class="open" href="v4.html" target="_blank">開く</a></div>
+    </div>
+    <div class="card">
+      <div class="frame"><iframe src="v5.html" title="案5"></iframe></div>
+      <div class="meta"><div><h2>案5　ショーケース</h2><p>温墨色の舞台でカルーセルを主役に。商品を劇場的に魅せる。</p></div><a class="open" href="v5.html" target="_blank">開く</a></div>
+    </div>
+  </div>
+
+  <p class="note">※ サムネイルは縮小プレビュー（操作不可）。実際の動き・回転・ホバー停止は「開く」から確認してください。画像はフリー画像の仮置きです。</p>
+
+  <script>
+    // セッションのスプラッシュ表示履歴をリセットし、プレビューで毎回見られるように
+    try { Object.keys(sessionStorage).forEach(function(k){ if(k.indexOf("tk_splash_")===0) sessionStorage.removeItem(k); }); } catch(e){}
+  </script>
+</body>
+</html>

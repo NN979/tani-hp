@@ -1,0 +1,74 @@
+/* =========================================================
+   共通ベース（5案で共有する構造・機構）
+   見た目の個性は各案の <style> で上書きする
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+/* ---- ボタン浮遊機構（色は各案で指定） ---- */
+.btn {
+  --btn-bg: #9b2d20;
+  --btn-bg-press: #b8463a;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 13px 34px;
+  border: none; border-radius: 2px; cursor: pointer;
+  color: #fff; background: var(--btn-bg);
+  letter-spacing: 0.08em;
+  box-shadow: 0 2px 6px rgba(20, 18, 15, 0.12);
+  transition: transform .28s cubic-bezier(.22,1,.36,1),
+              box-shadow .28s cubic-bezier(.22,1,.36,1),
+              background-color .2s ease;
+  will-change: transform;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(20,18,15,.18); }
+.btn:active { transform: translateY(0); background: var(--btn-bg-press); box-shadow: 0 2px 6px rgba(20,18,15,.12); transition-duration: .08s; }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---- 楕円オービット・カルーセル 土台 ---- */
+.orbit-stage { position: relative; }
+.orbit {
+  position: relative;
+  height: 360px;
+  margin: 0 auto;
+  max-width: 920px;
+}
+.orbit__item {
+  position: absolute; left: 50%; top: 50%;
+  width: 200px;
+  transform: translate(-50%, -50%);
+  transition: filter .3s ease;
+  cursor: pointer;
+}
+.orbit__item figure { margin: 0; }
+.orbit__photo {
+  width: 200px; height: 200px; object-fit: cover;
+  border-radius: 50%;                 /* 円形イメージ */
+  box-shadow: 0 10px 30px rgba(20,18,15,.22);
+}
+.orbit__cap {
+  text-align: center; margin-top: 14px;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.orbit__item.is-front .orbit__cap { opacity: 1; transform: translateY(0); }
+.orbit__name { font-size: 15px; }
+.orbit__price { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* ---- スタートページ 土台 ---- */
+.splash {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: opacity .8s ease, visibility .8s;
+}
+.splash.is-hidden { opacity: 0; visibility: hidden; }
+
+/* ---- reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn:active { transform: none; }
+  .orbit__cap { opacity: 1; transform: none; }
+}

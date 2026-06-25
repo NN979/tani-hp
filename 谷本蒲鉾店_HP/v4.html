@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>谷本蒲鉾店｜案4 縦軸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css" />
+<style>
+  /* 案4：縦軸 — 縦書きの章ラベル・藍の差し色・整った格子・記事的な落ち着き */
+  :root{
+    --bg:#f5f1e8; --surface:#fffdf8; --ink:#1b1a18; --sub:#6a655c;
+    --line:#e0d9c8; --indigo:#2c3a57; --gold:#a8842c; --vermilion:#9b2d20;
+    --serif:"Shippori Mincho",serif; --sans:"Zen Kaku Gothic New",sans-serif;
+  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.03em;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.4;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+  .sec{padding:104px 0;}
+  .btn{--btn-bg:var(--indigo);--btn-bg-press:#3d4f73;}
+
+  /* splash — 藍地に金、縦書きの屋号 */
+  .splash{background:var(--indigo);}
+  .s-tate{writing-mode:vertical-rl;font-family:var(--serif);font-weight:700;color:#f5f1e8;font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:.3em;height:auto;max-height:60vh;opacity:0;animation:fade 1.2s ease .2s forwards;}
+  .s-since{writing-mode:vertical-rl;font-family:var(--serif);color:var(--gold);letter-spacing:.5em;margin-right:18px;opacity:0;animation:fade 1.2s ease .8s forwards;}
+  .splash > div{display:flex;}
+  @keyframes fade{to{opacity:1}}
+
+  /* header — 中央ロゴ＋藍の細帯ナビ（非固定） */
+  .hd__brand{text-align:center;padding:30px 0 14px;background:var(--bg);}
+  .hd__logo{font-family:var(--serif);font-weight:700;font-size:27px;letter-spacing:.16em;}
+  .hd__since{display:block;font-size:11px;color:var(--gold);letter-spacing:.5em;margin-top:6px;}
+  .nav{background:var(--indigo);}
+  .nav .wrap{display:flex;justify-content:center;gap:46px;}
+  .nav a{color:#eae6db;font-size:14px;letter-spacing:.1em;padding:16px 2px;min-height:44px;display:inline-flex;align-items:center;position:relative;transition:color .3s;}
+  .nav a:hover{color:#fff;}
+  .nav a::after{content:"";position:absolute;left:0;bottom:10px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,1,.36,1);}
+  .nav a:hover::after{transform:scaleX(1);}
+
+  /* hero */
+  .hero{position:relative;}
+  .hero img{width:100%;height:clamp(360px,54vh,560px);object-fit:cover;filter:brightness(.78);}
+  .hero__c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;color:#fff;padding:0 8vw;text-shadow:0 2px 14px rgba(0,0,0,.5);}
+  .hero__c h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;line-height:1.5;}
+  .hero__c p{margin:0;letter-spacing:.08em;}
+
+  /* 章見出し：縦書きラベル＋横見出し */
+  .chap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;margin-bottom:14px;}
+  .chap__tate{writing-mode:vertical-rl;font-family:var(--serif);font-weight:700;color:var(--indigo);letter-spacing:.3em;font-size:15px;border-right:2px solid var(--gold);padding-right:12px;}
+  .chap__h h2{font-size:25px;letter-spacing:.06em;}
+  .chap__h .en{font-size:11px;letter-spacing:.34em;color:var(--sub);}
+
+  /* orbit */
+  .orbit{height:370px;margin-top:18px;}
+  .orbit__photo{width:196px;height:196px;border:4px solid var(--surface);box-shadow:0 12px 30px rgba(20,18,15,.2);}
+  .orbit__item{width:196px;}
+  .orbit__name{font-family:var(--serif);}
+  .orbit__price{color:var(--vermilion);}
+
+  /* categories — 格子 */
+  .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px;}
+  .cat{background:var(--surface);padding:26px 10px;text-align:center;font-family:var(--serif);font-size:14.5px;transition:background-color .25s,color .25s;}
+  .cat:hover{background:var(--indigo);color:#fff;}
+
+  /* story */
+  .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;margin-top:6px;}
+  .story img{width:100%;aspect-ratio:1/1;object-fit:cover;}
+  .story h2{font-size:24px;line-height:1.6;}
+  .story p{color:var(--sub);margin-top:20px;}
+
+  /* footer */
+  .ft{background:var(--surface);border-top:3px solid var(--indigo);padding:60px 0;text-align:center;}
+  .ft__b{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.16em;}
+  .ft__a{color:var(--sub);font-size:14px;margin:8px 0 26px;}
+  .ft__nav{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;font-size:13px;}
+  .ft__pay{margin-top:24px;color:var(--sub);font-size:13px;}
+
+  @media(max-width:860px){
+    .cats{grid-template-columns:repeat(2,1fr);}
+    .story{grid-template-columns:1fr;gap:24px;}
+    .nav .wrap{gap:18px;flex-wrap:wrap;}
+    .sec{padding:72px 0;}
+  }
+</style>
+</head>
+<body data-variant="v4">
+
+  <div class="splash"><div><div class="s-since">創業大正五年</div><div class="s-tate">谷本蒲鉾店</div></div></div>
+
+  <header>
+    <div class="hd__brand"><a href="#" class="hd__logo">谷本蒲鉾店<span class="hd__since">創業大正五年</span></a></div>
+    <nav class="nav" aria-label="メイン"><div class="wrap">
+      <a href="#products">商品</a>
+      <a href="https://cart.raku-uru.jp/member/regist/input/226f4058555dbf03ba069bfdfa728b8b">会員登録</a>
+      <a href="https://cart.raku-uru.jp/mypage/login/226f4058555dbf03ba069bfdfa728b8b">マイページ</a>
+      <a href="https://cart.raku-uru.jp/cart/226f4058555dbf03ba069bfdfa728b8b">買い物かご</a>
+    </div></nav>
+  </header>
+
+  <section class="hero">
+    <img src="assets/hero.jpg" alt="八幡浜の海（仮画像）">
+    <div class="hero__c">
+      <h1>八幡浜の海から、<br>昔造りのじゃこ天を。</h1>
+      <p>骨ごとすり身にした、創業大正五年の味。</p>
+      <a class="btn" href="#products">商品を見る</a>
+    </div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="wrap">
+      <div class="chap"><div class="chap__tate">季節のおすすめ</div><div class="chap__h"><h2>選りすぐりの品</h2><span class="en">SELECTION</span></div></div>
+      <div class="orbit-stage">
+        <div class="orbit" data-rx="300" data-ry="52" data-speed="0.19" data-lift="28">
+          <div class="orbit__item"><figure><img class="orbit__photo" src="assets/p1.jpg" alt="練味紀行じゃこ天"><figcaption class="orbit__cap"><div class="orbit__name">練味紀行じゃこ天</div><div class="orbit__price">1,242円</div></figcaption></figure></div>
+          <div class="orbit__item"><figure><img class="orbit__photo" src="assets/p2.jpg" alt="特上かまぼこ"><figcaption class="orbit__cap"><div class="orbit__name">特上かまぼこ</div><div class="orbit__price">1,080円</div></figcaption></figure></div>
+          <div class="orbit__item"><figure><img class="orbit__photo" src="assets/p3.jpg" alt="かわちくわ"><figcaption class="orbit__cap"><div class="orbit__name">かわちくわ</div><div class="orbit__price">756円</div></figcaption></figure></div>
+          <div class="orbit__item"><figure><img class="orbit__photo" src="assets/p4.jpg" alt="八幡しゅうまい"><figcaption class="orbit__cap"><div class="orbit__name">八幡しゅうまい</div><div class="orbit__price">972円</div></figcaption></figure></div>
+          <div class="orbit__item"><figure><img class="orbit__photo" src="assets/p5.jpg" alt="じゃこカツ"><figcaption class="orbit__cap"><div class="orbit__name">じゃこカツ</div><div class="orbit__price">864円</div></figcaption></figure></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--surface);border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="chap"><div class="chap__tate">お品書き</div><div class="chap__h"><h2>商品カテゴリ</h2><span class="en">CATEGORY</span></div></div>
+      <div class="cats">
+        <a class="cat" href="#">昔造りじゃこ天</a><a class="cat" href="#">じゃこカツ</a><a class="cat" href="#">かまぼこ</a>
+        <a class="cat" href="#">けずりかまぼこ</a><a class="cat" href="#">ちくわ</a><a class="cat" href="#">八幡しゅうまい</a>
+        <a class="cat" href="#">太刀魚巻</a><a class="cat" href="#">ライスバーガー</a><a class="cat" href="#">みかんジュース</a><a class="cat" href="#">お正月詰合せ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="chap"><div class="chap__tate">店の歩み</div><div class="chap__h"><h2>大正五年からの手仕事</h2><span class="en">STORY</span></div></div>
+      <div class="story">
+        <img src="assets/story.jpg" alt="職人の手仕事（仮画像）">
+        <div>
+          <h2>海の恵みを、変わらぬ製法で。</h2>
+          <p>じゃこ天のルーツは、地元で水揚げされた雑魚を骨ごとすり身にし、油で揚げたのが始まりです。創業以来、八幡浜の海の恵みを変わらぬ製法で練り上げ、素材本来の旨みを活かした昔ながらの味わいをお届けしています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft__b">谷本蒲鉾店</div>
+      <p class="ft__a">〒796-0022 愛媛県八幡浜市駅前1</p>
+      <nav class="ft__nav">
+        <a href="https://tanimotokamaboko.raku-uru.jp/law">特定商取引法に基づく表記</a>
+        <a href="https://tanimotokamaboko.raku-uru.jp/privacy">個人情報保護方針</a>
+        <a href="https://tanimotokamaboko.raku-uru.jp/fee">送料について</a>
+        <a href="https://tanimotokamaboko.raku-uru.jp/membership">会員規約</a>
+        <a href="https://cart.raku-uru.jp/ask/start/226f4058555dbf03ba069bfdfa728b8b">お問い合わせ</a>
+      </nav>
+      <p class="ft__pay">お支払い：代金引換／クレジットカード／PayPay</p>
+    </div>
+  </footer>
+
+  <script src="orbit.js"></script>
+  <script src="splash.js"></script>
+</body>
+</html>

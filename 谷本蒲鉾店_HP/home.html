@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>谷本蒲鉾店｜ホーム（テーマ比較）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css" />
+<script>
+  // URLパラメータ: theme=1..5（配色） / hero=0|1（ヒーロー） / rec=slide|grid（おすすめ表示）
+  (function(){var p=new URLSearchParams(location.search);var t=p.get("theme")||"3";document.documentElement.setAttribute("data-theme",t);})();
+</script>
+</head>
+<body data-variant="home">
+
+  <div class="splash"><div><div class="s-brand">谷本蒲鉾店</div><div class="s-since">創業大正五年</div></div></div>
+
+  <!-- ヘッダー -->
+  <header class="hd">
+    <div class="wrap">
+      <a href="#" class="hd__logo">谷本蒲鉾店<small>SINCE 1916</small></a>
+      <nav class="nav" aria-label="メイン">
+        <a href="#products">商品</a>
+        <a href="https://cart.raku-uru.jp/member/regist/input/226f4058555dbf03ba069bfdfa728b8b">会員登録</a>
+        <a href="https://cart.raku-uru.jp/mypage/login/226f4058555dbf03ba069bfdfa728b8b">マイページ</a>
+        <a href="https://cart.raku-uru.jp/cart/226f4058555dbf03ba069bfdfa728b8b">買い物かご</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="メニュー" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <div class="drawer__scrim" data-close></div>
+    <div class="drawer__panel">
+      <div class="drawer__head">谷本蒲鉾店</div>
+      <nav class="drawer__nav" aria-label="モバイルメニュー">
+        <a href="#products">商品<span>→</span></a>
+        <a href="#gift">ギフト<span>→</span></a>
+        <a href="#ranking">販売ランキング<span>→</span></a>
+        <a href="https://cart.raku-uru.jp/cart/226f4058555dbf03ba069bfdfa728b8b">買い物かご<span>→</span></a>
+        <a href="https://cart.raku-uru.jp/mypage/login/226f4058555dbf03ba069bfdfa728b8b">マイページ<span>→</span></a>
+        <a href="https://cart.raku-uru.jp/member/regist/input/226f4058555dbf03ba069bfdfa728b8b">会員登録<span>→</span></a>
+        <a href="https://cart.raku-uru.jp/ask/start/226f4058555dbf03ba069bfdfa728b8b">お問い合わせ<span>→</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ① ヒーロー（contained・両端に余白） -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__frame">
+        <img src="assets/hero.jpg" alt="八幡浜の海（仮画像）">
+        <div class="hero__c">
+          <p class="hero__ey">YAWATAHAMA SINCE 1916</p>
+          <h1>八幡浜の海から、骨ごと旨い昔造り。</h1>
+          <p>創業大正五年、変わらぬ製法で練り上げたじゃこ天とかまぼこ。</p>
+          <span class="hero__offer">初めての方へ — LINE友だち登録で300円分プレゼント</span>
+          <a class="btn" href="https://tanimotokamaboko.raku-uru.jp/item-list?categoryId=76633" style="margin-top:8px;">商品を見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 用途ナビ -->
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">FOR YOU</p><h2 class="head__t">用途で選ぶ</h2></div>
+      <div class="use">
+        <a href="#products"><img src="assets/p1.jpg" alt=""><div class="use__cap"><b>ご自宅用</b><span>毎日の食卓に、海の旨み</span></div></a>
+        <a href="#gift"><img src="assets/ad1.jpg" alt=""><div class="use__cap"><b>ご贈答・ギフト</b><span>熨斗・包装承ります</span></div></a>
+        <a href="#products"><img src="assets/p9.jpg" alt=""><div class="use__cap"><b>手土産・帰省</b><span>八幡浜の名産を手軽に</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ おすすめ商品（手動スライド・詳細へ） -->
+  <section class="sec show" id="products">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">RECOMMENDED</p><h2 class="head__t">おすすめ商品</h2></div>
+      <div class="slider-row">
+        <button class="snav snav--prev" data-slider-nav="prev" aria-label="前へ">‹</button>
+        <button class="snav snav--next" data-slider-nav="next" aria-label="次へ">›</button>
+        <div class="slider" id="rec" data-auto="false" aria-label="おすすめ商品">
+          <div class="slider__track">
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1184959"><div class="slider__thumb"><img src="assets/p1.jpg" alt="練味紀行じゃこ天"></div><div class="slider__body"><div class="slider__name">練味紀行じゃこ天</div><div class="slider__price">1,242円</div></div></a>
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1184945"><div class="slider__thumb"><img src="assets/p2.jpg" alt="昔造りじゃこ天"></div><div class="slider__body"><div class="slider__name">昔造りじゃこ天</div><div class="slider__price">864円</div></div></a>
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1184994"><div class="slider__thumb"><img src="assets/p3.jpg" alt="ハランボじゃこ天"></div><div class="slider__body"><div class="slider__name">ハランボじゃこ天</div><div class="slider__price">972円</div></div></a>
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1184788"><div class="slider__thumb"><img src="assets/p4.jpg" alt="特上かまぼこ"></div><div class="slider__body"><div class="slider__name">特上かまぼこ</div><div class="slider__price">1,080円</div></div></a>
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1185726"><div class="slider__thumb"><img src="assets/p5.jpg" alt="かわちくわ"></div><div class="slider__body"><div class="slider__name">かわちくわ</div><div class="slider__price">756円</div></div></a>
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1185591"><div class="slider__thumb"><img src="assets/p6.jpg" alt="八幡しゅうまい"></div><div class="slider__body"><div class="slider__name">八幡しゅうまい</div><div class="slider__price">972円</div></div></a>
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1184984"><div class="slider__thumb"><img src="assets/p7.jpg" alt="じゃこカツ"></div><div class="slider__body"><div class="slider__name">じゃこカツ</div><div class="slider__price">864円</div></div></a>
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1185598"><div class="slider__thumb"><img src="assets/p9.jpg" alt="太刀魚巻"></div><div class="slider__body"><div class="slider__name">太刀魚巻</div><div class="slider__price">1,404円</div></div></a>
+            <a class="slider__card" href="https://tanimotokamaboko.raku-uru.jp/item-detail/1802601"><div class="slider__thumb"><img src="assets/p10.jpg" alt="お正月詰合せ"></div><div class="slider__body"><div class="slider__name">お正月詰合せ</div><div class="slider__price">3,780円</div></div></a>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:18px;"><a class="btn btn--ghost" href="https://tanimotokamaboko.raku-uru.jp/item-list?categoryId=76633">すべての商品を見る</a></p>
+    </div>
+  </section>
+
+  <!-- ④ 季節特集（静止） -->
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">FEATURE</p><h2 class="head__t">季節の特集</h2></div>
+      <div class="feature">
+        <a href="#"><img src="assets/ad1.jpg" alt=""><div class="feature__cap"><b>夏ギフト 送料990円キャンペーン</b><span>6/1〜7/31・3,800円以上のお買い上げで</span></div></a>
+        <a href="#"><img src="assets/ad3.jpg" alt=""><div class="feature__cap"><b>愛媛みかんジュース</b><span>無添加・贈り物にも</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 販売ランキング -->
+  <section class="sec sec--surface" id="ranking">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">RANKING</p><h2 class="head__t">販売ランキング</h2></div>
+      <div class="rank">
+        <a class="rank__card rank-1" href="#"><span class="rank__badge"></span><span class="rank__no">1</span><div class="rank__thumb"><img src="assets/p2.jpg" alt=""></div><div class="rank__b"><div class="rank__name">昔造りじゃこ天 5枚入</div><div class="rank__price">1,242円</div></div></a>
+        <a class="rank__card rank-2" href="#"><span class="rank__badge"></span><span class="rank__no">2</span><div class="rank__thumb"><img src="assets/p4.jpg" alt=""></div><div class="rank__b"><div class="rank__name">けずりかまぼこ 5袋入</div><div class="rank__price">4,914円</div></div></a>
+        <a class="rank__card rank-3" href="#"><span class="rank__badge"></span><span class="rank__no">3</span><div class="rank__thumb"><img src="assets/p5.jpg" alt=""></div><div class="rank__b"><div class="rank__name">かわちくわ</div><div class="rank__price">756円</div></div></a>
+        <a class="rank__card rank-4" href="#"><span class="rank__badge"></span><span class="rank__no">4</span><div class="rank__thumb"><img src="assets/p6.jpg" alt=""></div><div class="rank__b"><div class="rank__name">八幡しゅうまい</div><div class="rank__price">972円</div></div></a>
+        <a class="rank__card rank-5" href="#"><span class="rank__badge"></span><span class="rank__no">5</span><div class="rank__thumb"><img src="assets/p1.jpg" alt=""></div><div class="rank__b"><div class="rank__name">練味紀行じゃこ天</div><div class="rank__price">1,242円</div></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 商品カテゴリー -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">CATEGORY</p><h2 class="head__t">商品カテゴリー</h2></div>
+      <div class="cats">
+        <a class="cat" href="#">昔造りじゃこ天</a><a class="cat" href="#">じゃこカツ</a><a class="cat" href="#">かまぼこ</a>
+        <a class="cat" href="#">けずりかまぼこ</a><a class="cat" href="#">ちくわ・かわちくわ</a><a class="cat" href="#">八幡しゅうまい</a>
+        <a class="cat" href="#">太刀魚巻</a><a class="cat" href="#">ライスバーガー</a><a class="cat" href="#">みかんジュース</a><a class="cat" href="#">お正月詰合せ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ AIギフト診断 -->
+  <section class="sec sec--surface" id="gift">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">GIFT CONCIERGE</p><h2 class="head__t">AIギフト診断</h2></div>
+      <p style="text-align:center;color:var(--sub);max-width:40em;margin:0 auto;">お祝いの種類とご予算をお選びください。AIがふさわしい品を予算内で組み合わせ、のしシールもご提案します。</p>
+      <div class="gift-tool">
+        <div class="gift-form">
+          <label class="gift-field"><span>お祝いの種類</span>
+            <select id="g-occ">
+              <option value="shussan">出産祝い</option>
+              <option value="wedding">結婚祝い</option>
+              <option value="kanreki">還暦祝い</option>
+              <option value="kuiki">快気祝い</option>
+              <option value="uchiiwai">内祝い</option>
+              <option value="chugen">お中元</option>
+              <option value="seibo">お歳暮</option>
+              <option value="kuyo">御供</option>
+            </select>
+          </label>
+          <label class="gift-field"><span>ご予算</span>
+            <select id="g-bud">
+              <option value="3000">〜3,000円</option>
+              <option value="5000" selected>〜5,000円</option>
+              <option value="8000">〜8,000円</option>
+              <option value="12000">〜12,000円</option>
+            </select>
+          </label>
+          <button class="btn" id="g-go" type="button">AIにおすすめを選んでもらう</button>
+        </div>
+        <div class="gift-result" id="g-res" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ LINE特典 -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="line">
+        <div><h3>LINE友だち登録で特典</h3><p>新規会員登録で300円分プレゼント／定休日・新商品のお知らせも。</p></div>
+        <a class="btn" href="#">友だち追加する</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑨ ストーリー＋メディア -->
+  <section class="sec sec--surface">
+    <div class="wrap">
+      <div class="story">
+        <img src="assets/story.jpg" alt="職人の手仕事（仮画像）">
+        <div>
+          <p class="head__ey">OUR STORY</p>
+          <h2>大正五年から続く、海の手仕事</h2>
+          <p>地元で水揚げされた雑魚を骨ごとすり身にし、油で揚げる。創業以来変わらぬ製法で、素材本来の旨みを活かした昔ながらの味わいをお届けしています。</p>
+          <div class="media"><span>TV 紹介</span><span>雑誌掲載</span><span>新聞掲載</span><span>催事出店多数</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑩ ご案内（厳選3） -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">SERVICE</p><h2 class="head__t">ご案内</h2></div>
+      <div class="feat">
+        <a class="feat__card" href="#"><svg class="feat__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4v5c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V7l8-4z"/></svg><div class="feat__tx"><h3>じゃこ天・ちくわ 製造体験</h3><p>職人と一緒に練り物づくり</p></div></a>
+        <a class="feat__card" href="#"><svg class="feat__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 6-9 11-9 11s-9-5-9-11a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div class="feat__tx"><h3>店舗・アクセス</h3><p>八幡浜の本店案内</p></div></a>
+        <a class="feat__card" href="#"><svg class="feat__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20M7 5v14"/></svg><div class="feat__tx"><h3>メディア掲載</h3><p>TV・雑誌で紹介されました</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑪ パンフレット -->
+  <section class="sec sec--surface">
+    <div class="wrap">
+      <div class="pamph">
+        <div class="pamph__img"><img src="assets/ad2.jpg" alt="パンフレット（仮画像）"></div>
+        <div>
+          <p class="head__ey">CATALOG</p>
+          <h2>パンフレット請求</h2>
+          <p>季節のギフトや全商品を掲載したカタログを無料でお届けします。</p>
+          <a class="btn btn--ghost" href="https://cart.raku-uru.jp/ask/start/226f4058555dbf03ba069bfdfa728b8b">パンフレットを請求する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑫ お知らせ -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">NEWS</p><h2 class="head__t">お知らせ</h2></div>
+      <div class="news">
+        <a class="news__row" href="#"><span class="news__date">2026.06.20</span><span class="news__tag">特典</span><span class="news__txt">LINE友だち追加でポイント進呈中です。</span></a>
+        <a class="news__row" href="#"><span class="news__date">2026.06.10</span><span class="news__tag">メディア</span><span class="news__txt">テレビ番組で当店のじゃこ天が紹介されました。</span></a>
+        <a class="news__row" href="#"><span class="news__date">2026.05.28</span><span class="news__tag">催事</span><span class="news__txt">百貨店催事の出店予定を更新しました。</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑬ 営業カレンダー（最下部） -->
+  <section class="sec sec--surface">
+    <div class="wrap">
+      <div class="head"><p class="head__ey">CALENDAR</p><h2 class="head__t">営業カレンダー</h2></div>
+      <div class="calendars" data-start="2026-06" data-months="3"></div>
+      <div class="cal__legend"><span class="cal__chip"></span>定休日（毎週水曜・例）</div>
+    </div>
+  </section>
+
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft__b">谷本蒲鉾店</div>
+      <p class="ft__a">〒796-0022 愛媛県八幡浜市駅前1</p>
+      <nav class="ft__nav">
+        <a href="https://tanimotokamaboko.raku-uru.jp/law">特定商取引法に基づく表記</a>
+        <a href="https://tanimotokamaboko.raku-uru.jp/privacy">個人情報保護方針</a>
+        <a href="https://tanimotokamaboko.raku-uru.jp/fee">送料について</a>
+        <a href="https://tanimotokamaboko.raku-uru.jp/membership">会員規約</a>
+        <a href="https://cart.raku-uru.jp/ask/start/226f4058555dbf03ba069bfdfa728b8b">お問い合わせ</a>
+      </nav>
+      <p class="ft__pay">お支払い：代金引換／クレジットカード／PayPay</p>
+    </div>
+  </footer>
+
+  <button class="totop" id="totop" aria-label="ページの先頭へ戻る">↑</button>
+
+  <script>
+    // 構造の切替: hero=0でヒーロー非表示 / rec=gridでおすすめを整列グリッドに（slider.js初期化前に実行）
+    (function(){
+      var p=new URLSearchParams(location.search);
+      var st=p.get("style"); if(st) document.body.setAttribute("data-style",st);
+      if(p.get("hero")==="0"){var h=document.querySelector(".hero");if(h)h.remove();}
+      if(p.get("rec")==="grid"){
+        var s=document.getElementById("rec");
+        if(s){s.classList.remove("slider");s.classList.add("rec-grid");s.removeAttribute("data-auto");
+          var row=s.closest(".slider-row");if(row)row.querySelectorAll(".snav").forEach(function(b){b.remove();});}
+      } else if(p.get("auto")==="1"){
+        // 自動回転ON（タップで詳細遷移・手動スワイプは維持）
+        var s2=document.getElementById("rec"); if(s2) s2.setAttribute("data-auto","true");
+      }
+    })();
+    // ハンバーガー
+    (function(){var b=document.getElementById("burger"),d=document.getElementById("drawer");function tg(o){d.classList.toggle("is-open",o);b.classList.toggle("is-open",o);b.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":"";}b.addEventListener("click",function(){tg(!d.classList.contains("is-open"));});d.addEventListener("click",function(e){if(e.target.hasAttribute("data-close")||e.target.closest(".drawer__nav a"))tg(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")tg(false);});})();
+    // トップへ戻る
+    (function(){var t=document.getElementById("totop");window.addEventListener("scroll",function(){t.classList.toggle("is-show",window.scrollY>500);},{passive:true});t.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});})();
+  </script>
+  <script src="slider.js"></script>
+  <script src="calendar.js"></script>
+  <script src="gift.js"></script>
+  <script src="splash.js"></script>
+</body>
+</html>
